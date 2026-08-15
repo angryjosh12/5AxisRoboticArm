@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="complete_5axis_arm">
+
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import URDF model -->
+    <xacro:include filename="$(find complete_5axis_arm)/urdf/Complete5AxisArm.SLDASM.urdf" />
+
+    <!-- Import ros2_control configuration -->
+    <xacro:include filename="Complete5AxisArm.SLDASM.ros2_control.xacro" />
+
+</robot>

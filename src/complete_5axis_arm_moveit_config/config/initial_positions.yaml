@@ -1,0 +1,9 @@
+# Default initial positions for Complete5AxisArm.SLDASM's ros2_control fake system
+
+initial_positions:
+  gear1Joint: 0
+  lowerArmJoint: 0
+  pitchJoint: 0
+  rollJoint: 0
+  turntableJoint: 0
+  upperArmJoint: 0

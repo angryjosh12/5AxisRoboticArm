@@ -1,0 +1,375 @@
+<?xml version="1.0"?>
+<robot name="complete_5axis_arm">
+
+  <link name="world"/>
+
+  <joint name="world_to_base_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.000129019862572526 -9.23129737675449E-05 0.0617124461096581" rpy="0 0 0" />
+      <mass value="0.667232756627192" />
+      <inertia ixx="0.000578638001572698" ixy="1.85196986031456E-07" ixz="-1.26666575959786E-05" iyy="0.000559517792320177" iyz="-2.64375200520473E-06" izz="0.000855400664268435" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="turntable">
+    <inertial>
+      <origin xyz="-4.21409733185251E-05 0.00807848587319864 9.19584180438343E-05" rpy="0 0 0" />
+      <mass value="0.15365091566373" />
+      <inertia ixx="5.55127957465545E-05" ixy="1.06532701587662E-09" ixz="-3.77218964371861E-10" iyy="7.78808468932972E-05" iyz="5.54973550383259E-09" izz="5.68456747736093E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/turntable.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/turntable.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="turntableJoint" type="revolute">
+    <origin xyz="0 0 0.0885" rpy="1.5708 0 3.1416" />
+    <parent link="base_link" />
+    <child link="turntable" />
+    <axis xyz="0 1 0" />
+    <limit lower="-3.14" upper="3.14" effort="2.94" velocity="4.72" />
+  </joint>
+
+  <link name="lowerArm">
+    <inertial>
+      <origin xyz="-9.4675121751635E-05 0.0843156198979774 0.0235566636398971" rpy="0 0 0" />
+      <mass value="0.0683924849495933" />
+      <inertia ixx="3.00479497026058E-05" ixy="1.06542180491634E-09" ixz="-3.77729228634363E-10" iyy="7.90827065817437E-06" iyz="-3.00686349739896E-06" izz="3.04439985461902E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/lowerArm.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/lowerArm.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="lowerArmJoint" type="revolute">
+    <origin xyz="0 0.0534 -0.023625" rpy="0 0 0" />
+    <parent link="turntable" />
+    <child link="lowerArm" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="2.03" effort="2.94" velocity="4.72" />
+  </joint>
+
+  <link name="upperArm">
+    <inertial>
+      <origin xyz="-9.87395802034651E-05 0.068352690532334 0.0235537308443439" rpy="0 0 0" />
+      <mass value="0.0655772814069919" />
+      <inertia ixx="2.09642266054477E-05" ixy="1.0653650884904E-09" ixz="-3.77811559917498E-10" iyy="7.54691571629959E-06" iyz="-2.02199496547874E-06" izz="2.14513712453796E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/upperArm.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/upperArm.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="upperArmJoint" type="revolute">
+    <origin xyz="0 0.11261 0" rpy="0 0 0" />
+    <parent link="lowerArm" />
+    <child link="upperArm" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.28" upper="2.28" effort="2.94" velocity="4.72" />
+  </joint>
+
+  <link name="pitch">
+    <inertial>
+      <origin xyz="-0.0113191374459693 0.0447838776953323 0.0235746299561171" rpy="0 0 0" />
+      <mass value="0.0610299937326097" />
+      <inertia ixx="9.02758967907045E-06" ixy="7.7805964855149E-07" ixz="5.36771580711164E-07" iyy="1.20815413199638E-05" iyz="-7.23717234652308E-07" izz="1.22826229190163E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/pitch.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/pitch.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="pitchJoint" type="revolute">
+    <origin xyz="0 0.092854 0" rpy="0 0 0" />
+    <parent link="upperArm" />
+    <child link="pitch" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.94" upper="1.76" effort="2.94" velocity="4.72" />
+  </joint>
+
+  <link name="roll">
+    <inertial>
+      <origin xyz="-0.0211268332659788 -0.00178998768311198 0.0260911870276323" rpy="0 0 0" />
+      <mass value="0.0633349528565003" />
+      <inertia ixx="1.97971359173283E-05" ixy="-5.92106049666814E-07" ixz="6.4035360526194E-07" iyy="1.12131090683262E-05" iyz="1.00255741153663E-08" izz="1.88119389906596E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/roll.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/roll.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="rollJoint" type="revolute">
+    <origin xyz="0 0.0692 0.023625" rpy="-1.5708 0 0" />
+    <parent link="pitch" />
+    <child link="roll" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="3.14" effort="2.94" velocity="4.72" />
+  </joint>
+
+  <link name="gripper_tip_frame"/>
+
+  <joint name="gripper_tip_joint" type="fixed">
+    <parent link="roll"/>
+    <child link="gripper_tip_frame"/>
+    <origin xyz="0 0 0.092975" rpy="0 0 0"/>
+  </joint>
+
+  <link name="gear1">
+    <inertial>
+      <origin xyz="0.00367243779802302 0.0224516722966859 -0.00224014433621257" rpy="0 0 0" />
+      <mass value="0.00662982809081145" />
+      <inertia ixx="5.28937890303994E-06" ixy="-4.87578721242979E-08" ixz="4.86487908970784E-09" iyy="3.91356911757887E-07" iyz="5.25113061449886E-07" izz="4.98227701480026E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/gear1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/gear1.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="gear1Joint" type="revolute">
+    <origin xyz="-0.0048 -0.0161 0.027" rpy="1.6252 0 0" />
+    <parent link="roll" />
+    <child link="gear1" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.12" upper="2.2" effort="0.1" velocity="4.72" />
+  </joint>
+
+  <link name="gear2">
+    <inertial>
+      <origin xyz="0.00400000000000089 0.0221847538415898 0.00221351219617693" rpy="0 0 0" />
+      <mass value="0.0067095956415602" />
+      <inertia ixx="5.32713462135563E-06" ixy="1.53827578903204E-22" ixz="-2.00509010638202E-22" iyy="3.84224032748961E-07" iyz="-5.29077271479113E-07" izz="5.01447960878331E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/gear2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://complete_5axis_arm/meshes/gear2.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="gear2Joint" type="revolute">
+    <origin xyz="-0.0048 0.0161 0.027" rpy="1.5164 0 0" />
+    <parent link="roll" />
+    <child link="gear2" />
+    <axis xyz="1 0 0" />
+    <limit lower="-2.2" upper="0.12" effort="2.94" velocity="4.72" />
+    <mimic joint="gear1Joint" multiplier="-1" offset="0" />
+  </joint>
+
+  <link name="camera_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.05 0.05"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="-0.6 0 0.8" rpy="0 0.7854 0"/> 
+  </joint>
+
+  <gazebo reference="camera_link">
+    <sensor type="camera" name="workspace_camera">
+      <update_rate>30.0</update_rate>
+      <camera name="head">
+        <horizontal_fov>1.3962634</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.02</near>
+          <far>300</far>
+        </clip>
+      </camera>
+      <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+        <ros>
+          <argument>image_raw:=/camera/image_raw</argument>
+          <argument>camera_info:=/camera/camera_info</argument>
+        </ros>
+        <camera_name>sim_camera</camera_name>
+        <frame_name>camera_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+    <joint name="turntableJoint">
+      <command_interface name="position">
+        <param name="min">-3.14</param>
+        <param name="max">3.14</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="lowerArmJoint">
+      <command_interface name="position">
+        <param name="min">-2.03</param>
+        <param name="max">2.03</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="upperArmJoint">
+      <command_interface name="position">
+        <param name="min">-2.28</param>
+        <param name="max">2.28</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="pitchJoint">
+      <command_interface name="position">
+        <param name="min">-1.94</param>
+        <param name="max">1.76</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="rollJoint">
+      <command_interface name="position">
+        <param name="min">-3.14</param>
+        <param name="max">3.14</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="gear1Joint">
+      <command_interface name="position">
+        <param name="min">-0.03</param>
+        <param name="max">2.2</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="gear2Joint">
+      <param name="mimic">gear1Joint</param>
+      <param name="multiplier">-1</param>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <gazebo>
+    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <parameters>$(find complete_5axis_arm_moveit_config)/config/ros2_controllers.yaml</parameters>
+      <robot_param_node>robot_state_publisher</robot_param_node>
+    </plugin>
+  </gazebo>
+
+  <link name="gear2_dummy_link"/>
+  <joint name="gear2Joint_mimic" type="fixed">
+    <parent link="world"/>
+    <child link="gear2_dummy_link"/>
+  </joint>
+
+</robot>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="complete_5axis_arm">
+
+    <!-- Planning Groups -->
+    <group name="arm">
+        <chain base_link="base_link" tip_link="gripper_tip_frame"/>
+    </group>
+
+    <group name="gripper">
+        <joint name="gear1Joint"/>
+        <joint name="gear2Joint"/>
+    </group>
+
+    <group name="arm_with_gripper">
+        <group name="arm"/>
+        <group name="gripper"/>
+    </group>
+
+    <!-- Predefined Group States -->
+    <group_state name="home" group="arm_with_gripper">
+        <joint name="turntableJoint" value="0"/>
+        <joint name="lowerArmJoint" value="0"/>
+        <joint name="upperArmJoint" value="0"/>
+        <joint name="pitchJoint" value="0"/>
+        <joint name="gear1Joint" value="0"/>
+    </group_state>
+
+    <group_state name="homeArm" group="arm">
+        <joint name="turntableJoint" value="0"/>
+        <joint name="lowerArmJoint" value="0"/>
+        <joint name="upperArmJoint" value="0"/>
+        <joint name="pitchJoint" value="0"/>
+    </group_state>
+
+    <group_state name="homeGripper" group="gripper">
+        <joint name="gear1Joint" value="0"/>
+    </group_state>
+
+    <!-- End Effector Definition -->
+    <end_effector name="hand" parent_link="gripper_tip_frame" group="gripper"/>
+
+    <!-- Passive Joints -->
+    <passive_joint name="rollJoint"/>
+    <passive_joint name="gear2Joint"/>
+
+    <!-- Collision Matrix -->
+    <disable_collisions link1="base_link" link2="lowerArm" reason="Never"/>
+    <disable_collisions link1="base_link" link2="turntable" reason="Adjacent"/>
+    <disable_collisions link1="gear1" link2="gear2" reason="Default"/>
+    <disable_collisions link1="gear1" link2="pitch" reason="Never"/>
+    <disable_collisions link1="gear1" link2="roll" reason="Adjacent"/>
+    <disable_collisions link1="gear1" link2="upperArm" reason="Never"/>
+    <disable_collisions link1="gear2" link2="pitch" reason="Never"/>
+    <disable_collisions link1="gear2" link2="roll" reason="Adjacent"/>
+    <disable_collisions link1="gear2" link2="upperArm" reason="Never"/>
+    <disable_collisions link1="lowerArm" link2="pitch" reason="Never"/>
+    <disable_collisions link1="lowerArm" link2="turntable" reason="Adjacent"/>
+    <disable_collisions link1="lowerArm" link2="upperArm" reason="Adjacent"/>
+    <disable_collisions link1="pitch" link2="roll" reason="Adjacent"/>
+    <disable_collisions link1="pitch" link2="upperArm" reason="Adjacent"/>
+    <disable_collisions link1="roll" link2="upperArm" reason="Never"/>
+
+</robot>

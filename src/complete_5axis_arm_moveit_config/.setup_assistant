@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: complete_5axis_arm
+    relative_path: urdf/Complete5AxisArm.SLDASM.urdf
+  srdf:
+    relative_path: config/Complete5AxisArm.SLDASM.srdf
+  package_settings:
+    author_name: Josh
+    author_email: ""
+    generated_timestamp: 1782118637
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity

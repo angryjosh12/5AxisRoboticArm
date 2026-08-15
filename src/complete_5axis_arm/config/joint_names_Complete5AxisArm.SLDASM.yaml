@@ -1,0 +1,1 @@
+controller_joint_names: ['turntableJoint', 'lowerArmJoint', 'upperArmJoint', 'pitchJoint', 'rollJoint', 'gear1Joint', 'gear2Joint']
