@@ -21,7 +21,7 @@ An end-to-end ROS 2 and MoveIt 2 robotic arm project built from scratch over a r
 * **CAD & Design:** SolidWorks, sw2urdf
 * **Microcontroller:** ESP32 (C++ firmware / custom UART serial protocol)
 * **Motor Drivers:** Waveshare Serial Bus Servo Driver Board (half-duplex UART interface)
-* **Actuators:** 6x Feetech / Feetech STS3215 Smart Bus Servos (360 degree magnetic encoder)
+* **Actuators:** 6x Feetech STS3215 Smart Bus Servos (360 degree magnetic encoder)
 * **Environment:** Arch Linux running an Ubuntu 22.04 container (Distrobox)
 
 ---
